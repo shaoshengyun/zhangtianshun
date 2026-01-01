@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "functions"
+
+[dev]
+  command = "npm run dev"
+  port = 3000
+
+# 静态资源目录直接访问，不重定向
+[[redirects]]
+  from = "/music/*"
+  to = "/music/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/shuben/*"
+  to = "/shuben/:splat"
+  status = 200
+
+# 其他请求如果文件不存在则重定向到index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
